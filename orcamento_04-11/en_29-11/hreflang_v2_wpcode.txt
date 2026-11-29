@@ -1,0 +1,24 @@
+/**
+ * Dedicada - versoes de idioma (hreflang): inicio, /es/ e /en/ (29/11/2026; 838 e 854)
+ * Diz aos buscadores que a pagina inicial (portugues), a /es/ (espanhol) e a /en/ (ingles) sao versoes
+ * umas das outras. Sai so nessas tres paginas; a linha de cada lingua so sai com a pagina dela publicada.
+ * v2 (29/11, 20h56): entra a pagina em ingles (6444); antes, so a 6433 (v1, 14aa971648a2fbb6).
+ */
+add_action( 'wp_head', function () {
+	$ded_es = 6433;
+	$ded_en = 6444;
+	if ( is_feed() || is_paged() ) { return; }
+	if ( ! is_front_page() && ! is_page( array( $ded_es, $ded_en ) ) ) { return; }
+	$es_ok = ( 'publish' === get_post_status( $ded_es ) );
+	$en_ok = ( 'publish' === get_post_status( $ded_en ) );
+	if ( ! $es_ok && ! $en_ok ) { return; }
+	$inicio = 'https://dedicadalavanderia.com.br/';
+	echo "\n" . '<link rel="alternate" hreflang="pt-BR" href="' . esc_url( $inicio ) . '" />' . "\n";
+	if ( $es_ok ) {
+		echo '<link rel="alternate" hreflang="es" href="' . esc_url( $inicio . 'es/' ) . '" />' . "\n";
+	}
+	if ( $en_ok ) {
+		echo '<link rel="alternate" hreflang="en" href="' . esc_url( $inicio . 'en/' ) . '" />' . "\n";
+	}
+	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $inicio ) . '" />' . "\n";
+}, 2 );
